@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  jackson:
+    serialization:
+      indent-output: true
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: csv-consumer-v2
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  csv-path: customers-1000.csv
+  kafka-topic: csv-rows
